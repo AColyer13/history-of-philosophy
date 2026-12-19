@@ -1,43 +1,23 @@
-# History of philosophy
+# History of Philosophy
 
-A skeleton [Next.js](https://nextjs.org) site (App Router, TypeScript, Tailwind) for **the history of philosophy, and where we are today**.
+A zero-dependency static site for the history of philosophy: chronological thinkers, works, arguments, and where the profession stands today, including the 2009 and 2020 PhilPapers surveys.
 
-The layout, navigation, and routes are in place. The writing is not. Each page is a TODO the owner can replace. There is no data layer, no search, and no finished essays.
+The pages are rendered from the research wiki in `research/wiki/`. Each entry keeps the verdict, locator, and claim identifiers recorded there. A legacy `kept` row is not a wiki KEEP.
 
-## Topic
+## Live site
 
-The site will eventually trace how philosophical questions have been asked across time, who asked them, which schools organized the answers, and which of those questions are still live. Nothing in the pages is that account yet. The copy on each route only marks what still needs to be written.
+[https://acolyer13.github.io/history-of-philosophy/](https://acolyer13.github.io/history-of-philosophy/)
 
-## Planned sections
-
-| Route | Section | What to write |
-| --- | --- | --- |
-| `/` | Landing | Introduce the map of the site and link into the sections. |
-| `/overview` | Overview | What the site is for, who it is for, and how the parts fit together. |
-| `/timeline` | Timeline | How the four periods are cut, and what the timeline leaves out. |
-| `/timeline/ancient` | Ancient | Dates, regions, traditions, and links onward. |
-| `/timeline/medieval` | Medieval | Dates, regions, traditions, and links onward. |
-| `/timeline/modern` | Modern | Dates, regions, traditions, and links onward. |
-| `/timeline/contemporary` | Contemporary | Dates, regions, traditions, and how this differs from the present-day page. |
-| `/thinkers` | Major thinkers | Who appears, and what a single entry contains. |
-| `/schools` | Major schools and questions | Traditions, and the questions they keep returning to. |
-| `/today` | Where we are today | The present conversation, and which older questions are still open. |
-| `/sources` | Sources | Primary texts, editions, translations, and secondary surveys. |
-
-A missing URL falls through to a simple not-found page that links back to these sections.
-
-## Run locally
+## Local build
 
 ```bash
-npm install
-npm run dev
+node scripts/build.js
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
-
-## Production build
+The script parses the wiki markdown with Node’s built-in `fs` and `path` modules, writes an allowlisted `_site/` directory, and checks for empty entries, broken internal links, and leaked research files. Open `_site/index.html` through a local static server so `./data/wiki.json` can load.
 
 ```bash
-npm run build
-npm start
+python3 -m http.server 4173 --directory _site
 ```
+
+Then visit [http://localhost:4173](http://localhost:4173). Routes use hashes, for example `/#/timeline` and `/#/entry/plato`.

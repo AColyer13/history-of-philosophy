@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>History of Philosophy</title>
+    <meta
+      name="description"
+      content="A chronological reading of thinkers, works, arguments, and the PhilPapers surveys, drawn from a claim-checked research wiki."
+    />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./css/site.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#/" id="skip-link">Skip to content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#/">
+          <span class="brand-mark" aria-hidden="true">Φ</span>
+          <span class="brand-text">
+            <span class="brand-kicker">A research reading</span>
+            <span class="brand-title">History of Philosophy</span>
+          </span>
+        </a>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          Menu
+        </button>
+        <nav id="site-nav" class="site-nav" aria-label="Primary">
+          <a href="#/timeline">Timeline</a>
+          <a href="#/thinkers">Thinkers</a>
+          <a href="#/works">Works</a>
+          <a href="#/arguments">Arguments</a>
+          <a href="#/today">Today</a>
+          <a href="#/sources">Sources</a>
+          <a href="#/catalog">Catalog</a>
+        </nav>
+        <form class="search-form" role="search" action="#/search" method="get">
+          <label class="visually-hidden" for="search-input">Search the wiki</label>
+          <input
+            id="search-input"
+            name="q"
+            type="search"
+            placeholder="Search the wiki"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <div id="search-suggest" class="search-suggest" hidden></div>
+        </form>
+      </div>
+    </header>
+    <main id="main" class="site-main" tabindex="-1">
+      <p class="loading">Loading the research wiki…</p>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>
+          Pages are rendered from the research wiki. Claims keep the verdicts
+          recorded there. A legacy <em>kept</em> is not a wiki KEEP.
+        </p>
+        <p>
+          <a href="#/catalog">Full catalog</a>
+          ·
+          <a href="#/today">PhilPapers surveys</a>
+        </p>
+      </div>
+    </footer>
+    <script src="./js/app.js" defer></script>
+  </body>
+</html>
